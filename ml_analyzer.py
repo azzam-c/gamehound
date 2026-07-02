@@ -31,10 +31,10 @@ def train_recommendation_model(texts, labels):
         test_size=0.25,
         random_state=42,
         stratify=labels
-    ))
+    ))  ##splits both lists in a matching way and sets values
 
     model = Pipeline([
-        ("tfidf", TfidfVectorizer(stop_words="english", ngram_range=(1, 2))),
+        ("tfidf", TfidfVectorizer(stop_words="english", ngram_range=(1, 2))),   ##converts words into numbers
         ("classifier", LogisticRegression(max_iter=1000))
     ])
 
