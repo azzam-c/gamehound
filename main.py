@@ -18,13 +18,13 @@ def fetch_reviews(app_id):
         print("No reviews were returned for this game.")
         return
     review_texts = get_review_texts(reviews)
-    stats = analyze_basic_stats(reviews)
+    stats = analyze_basic_stats(reviews)    ##analyze_basic_stats returns dictionary, stats is the variable name for it
     print()
     print("=" * 80)
     print("GAMEHOUND REVIEW REPORT")
     print("=" * 80)
     print(f"General Feelings: {score_desc}")
-    print(f"Reviews Analyzed: {stats['total_reviews']}")
+    print(f"Reviews Analyzed: {stats['total_reviews']}")    ##f strings to print keys from dictionary 'stats'
     print(f"Positive: {stats['positive_count']}")
     print(f"Negative: {stats['negative_count']}")
     print(f"Recommendation Rate: {stats['recommendation_rate']:.1f}%")
@@ -73,5 +73,4 @@ def analyze_basic_stats(reviews):
         "recommendation_rate": recommendation_rate,
         "average_playtime_hours": average_playtime_hours
     }
-
 run()
