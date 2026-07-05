@@ -1,10 +1,12 @@
 import requests
+from ml_analyzer import train_recommendation_model
+from ml_analyzer import get_labeled_review_data
 
 def run():
     app_id = int(input("Enter Steam app ID: "))
-    fetch_reviews(app_id)
+    fetch_and_train(app_id)
 
-def fetch_reviews(app_id):
+def fetch_and_train(app_id):
     url = f"https://store.steampowered.com/appreviews/{app_id}?json=1"
     response = requests.get(url)
     response.raise_for_status()
@@ -13,25 +15,9 @@ def fetch_reviews(app_id):
         print("Steam could not find reviews for that app ID.")
         return
     reviews = data.get("reviews", [])
-    score_desc = data["query_summary"]["review_score_desc"]
-    if not reviews:
-        print("No reviews were returned for this game.")
-        return
-    review_texts = get_review_texts(reviews)
-    stats = analyze_basic_stats(reviews)    ##analyze_basic_stats returns dictionary, stats is the variable name for it
-    print()
-    print("=" * 80)
-    print("GAMEHOUND REVIEW REPORT")
-    print("=" * 80)
-    print(f"General Feelings: {score_desc}")
-    print(f"Reviews Analyzed: {stats['total_reviews']}")    ##f strings to print keys from dictionary 'stats'
-    print(f"Positive: {stats['positive_count']}")
-    print(f"Negative: {stats['negative_count']}")
-    print(f"Recommendation Rate: {stats['recommendation_rate']:.1f}%")
-    print(f"Average Playtime at Review: {stats['average_playtime_hours']:.1f} hours")
-    print(f"Usable Review Texts for ML: {len(review_texts)}")
-    print("=" * 80)
-    print_reviews(reviews)
+    texts, labels = get_labeled_review_data(reviews) ##unpacking parameters
+    train_recommendation_model(texts, labels)
+
 
 def print_reviews(reviews):
     for review in reviews:
