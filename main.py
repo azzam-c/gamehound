@@ -6,6 +6,7 @@ from ml_analyzer import get_labeled_review_data
 def run():
     app_id = int(input("Enter Steam app ID: "))
     fetch_and_train(app_id)
+
 def print_review_predictions(texts, labels, predictions):
     print()
     print("MODEL RESULTS")
@@ -17,6 +18,7 @@ def print_review_predictions(texts, labels, predictions):
         print(f"Model prediction: {format_vote(predicted)}")
         print("-" * 80)
     print(f"Accuracy: {accuracy_score(labels, predictions):.2%}")
+
 def format_vote(vote):
     if vote:
         return "Recommended"
@@ -24,15 +26,10 @@ def format_vote(vote):
         return "Not Recommended"
 
 def fetch_and_train(app_id):
-    url = f"https://store.steampowered.com/appreviews/{app_id}?json=1"
-    response = requests.get(url)
-    response.raise_for_status()
-    data = response.json()
-    if not data.get("success"):
-        print("Steam could not find reviews for that app ID.")
+    reviews = fetch_reviews(app_id, max_reviews=200)
+    if not reviews:
         return
-    reviews = data.get("reviews", [])
-    texts, labels = get_labeled_review_data(reviews) ##unpacking parameters
+    texts, labels = get_labeled_review_data(reviews)
     if not texts:
         print("No usable review text.")
         return
@@ -61,6 +58,52 @@ def get_review_texts(reviews):
         if len(text) >= 10:
             review_texts.append(text)
     return review_texts
+
+def fetch_reviews(app_id, max_reviews=200):
+    url = f"https://store.steampowered.com/appreviews/{app_id}"
+
+    reviews = []
+    cursor = "*"
+    seen_cursors = set()
+
+    while len(reviews) < max_reviews:
+        if cursor in seen_cursors:
+            break
+
+        seen_cursors.add(cursor)
+
+        params = {
+            "json": 1,
+            "filter": "recent",
+            "language": "english",
+            "review_type": "all",
+            "purchase_type": "steam",
+            "num_per_page": 100,
+            "cursor": cursor
+        }
+
+        response = requests.get(url, params=params)
+        response.raise_for_status()
+
+        data = response.json()
+
+        if not data.get("success"):
+            print("Steam could not find reviews for that app ID.")
+            return []
+
+        batch = data.get("reviews", [])
+
+        if not batch:
+            break
+
+        reviews.extend(batch)
+
+        cursor = data.get("cursor")
+
+        if not cursor:
+            break
+
+    return reviews[:max_reviews]
 
 def analyze_basic_stats(reviews):
     positive_count = 0
