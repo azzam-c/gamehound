@@ -1,4 +1,5 @@
 import requests
+from sklearn.metrics import accuracy_score
 from ml_analyzer import train_recommendation_model
 from ml_analyzer import get_labeled_review_data
 
@@ -15,6 +16,7 @@ def print_review_predictions(texts, labels, predictions):
         print(f"Actual Steam vote: {format_vote(actual)}")
         print(f"Model prediction: {format_vote(predicted)}")
         print("-" * 80)
+    print(f"Accuracy: {accuracy_score(labels, predictions):.2%}")
 def format_vote(vote):
     if vote:
         return "Recommended"
