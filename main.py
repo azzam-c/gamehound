@@ -5,6 +5,22 @@ from ml_analyzer import get_labeled_review_data
 def run():
     app_id = int(input("Enter Steam app ID: "))
     fetch_and_train(app_id)
+def print_review_predictions(texts, labels, predictions):
+    print()
+    print("MODEL RESULTS")
+    print("-" * 80)
+
+    for text, actual, predicted in zip(texts, labels, predictions):
+        print(f"Review: {text}")
+        print("")
+        print(f"Actual Steam vote: {format_vote(actual)}")
+        print(f"Model prediction: {format_vote(predicted)}")
+        print("-" * 80)
+def format_vote(vote):
+    if vote:
+        return "Recommended"
+    else:
+        return "Not Recommended"
 
 def fetch_and_train(app_id):
     url = f"https://store.steampowered.com/appreviews/{app_id}?json=1"
@@ -16,8 +32,15 @@ def fetch_and_train(app_id):
         return
     reviews = data.get("reviews", [])
     texts, labels = get_labeled_review_data(reviews) ##unpacking parameters
-    train_recommendation_model(texts, labels)
-
+    if not texts:
+        print("No usable review text.")
+        return
+    results = train_recommendation_model(texts, labels)
+    if results is None:
+        print("Not enough review data to train the model.")
+        return
+    test_texts, test_labels, predictions = results
+    print_review_predictions(test_texts, test_labels, predictions)
 
 def print_reviews(reviews):
     for review in reviews:
@@ -47,7 +70,6 @@ def analyze_basic_stats(reviews):
             positive_count += 1
         else:
             negative_count += 1
-
         total_playtime_minutes += review["author"]["playtime_at_review"]
     total_reviews = len(reviews)
     recommendation_rate = positive_count / total_reviews * 100

@@ -40,13 +40,6 @@ def train_recommendation_model(texts, labels):
     ])
 
     model.fit(training_texts, training_labels)
-
     predictions = model.predict(test_texts)
     accuracy = accuracy_score(test_labels, predictions)
-
-    return {
-        "model": model,
-        "accuracy": accuracy,
-        "training_reviews": len(training_texts),
-        "test_reviews": len(test_texts)
-    }
+    return test_texts, test_labels, predictions
