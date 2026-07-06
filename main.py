@@ -9,7 +9,6 @@ def print_review_predictions(texts, labels, predictions):
     print()
     print("MODEL RESULTS")
     print("-" * 80)
-
     for text, actual, predicted in zip(texts, labels, predictions):
         print(f"Review: {text}")
         print("")

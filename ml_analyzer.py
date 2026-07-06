@@ -29,7 +29,7 @@ def train_recommendation_model(texts, labels):
 
     training_texts, test_texts, training_labels, test_labels = (
         train_test_split(texts,labels,
-        test_size=0.25,
+        test_size=0.20,
         random_state=42,
         stratify=labels
     ))  ##splits both lists in a matching way and sets values
