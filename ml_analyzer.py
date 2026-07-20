@@ -2,6 +2,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import train_test_split
+from sklearn.multiclass import OneVsRestClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import accuracy_score, confusion_matrix
 
@@ -35,8 +36,19 @@ def train_recommendation_model(texts, labels):
     ))  ##splits both lists in a matching way and sets values
 
     model = Pipeline([
-        ("tfidf", TfidfVectorizer(stop_words="english", ngram_range=(1, 2))),   ##converts words into numbers
-        ("classifier", LogisticRegression(max_iter=1000))
+        (
+            "tfidf",
+            TfidfVectorizer(
+                stop_words="english",
+                ngram_range=(1, 2)
+            )
+        ),
+        (
+            "classifier",
+            OneVsRestClassifier(
+                LogisticRegression(max_iter=1000)
+            )
+        )
     ])
 
     model.fit(training_texts, training_labels)
