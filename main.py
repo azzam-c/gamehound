@@ -3,9 +3,31 @@ from sklearn.metrics import accuracy_score
 from ml_analyzer import train_recommendation_model
 from ml_analyzer import get_labeled_review_data
 
+RELIABILITY_KEYWORDS = [
+    "crash",
+    "crashes",
+    "crashed",
+    "stutter",
+    "stuttering",
+    "fps",
+    "frame rate",
+    "performance",
+    "optimization",
+    "optimized",
+    "lag",
+    "freeze",
+    "freezing",
+    "bug",
+    "bugs",
+    "glitch",
+    "memory leak"
+]
 def run():
     app_id = int(input("Enter Steam app ID: "))
-    fetch_and_train(app_id)
+    reviews = fetch_and_train(app_id)
+    review_records = create_review_records(reviews)
+    print(f"Fetched {len(reviews)} reviews.")
+    print(f"Prepared {len(review_records)} reviews for analysis")
 
 def print_review_predictions(texts, labels, predictions):
     print()
