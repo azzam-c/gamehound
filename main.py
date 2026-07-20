@@ -3,7 +3,7 @@ from sklearn.metrics import accuracy_score
 from ml_analyzer import train_recommendation_model
 from ml_analyzer import get_labeled_review_data
 
-RELIABILITY_KEYWORDS = [
+REL_KEYWORDS = [
     "crash",
     "crashes",
     "crashed",
@@ -80,6 +80,18 @@ def get_review_texts(reviews):
         if len(text) >= 10:
             review_texts.append(text)
     return review_texts
+
+def find_rel_reviews(review_records):
+    rel_reviews = []
+    for review in review_records:
+        text = review["text"].lower()
+        contains_reliability_keyword = any(
+            keyword in text
+            for keyword in REL_KEYWORDS
+        )
+        if contains_reliability_keyword:
+            rel_reviews.append(review)  ##if the model finds a word that is in the list, it adds that review
+    return rel_reviews
 
 def fetch_reviews(app_id, max_reviews=200):
     url = f"https://store.steampowered.com/appreviews/{app_id}"
