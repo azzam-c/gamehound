@@ -125,4 +125,20 @@ def analyze_basic_stats(reviews):
         "recommendation_rate": recommendation_rate,
         "average_playtime_hours": average_playtime_hours
     }
-run()
+def create_review_records(reviews):
+    records = []
+    for review in reviews:
+        text = review.get("review", "").strip()
+        if not text:
+            continue
+        author = review.get("author", {})
+        record = {
+            "id": review.get("recommendationid"),
+            "text": text,
+            "voted_up": review.get("voted_up"),
+            "playtime_minutes": author.get("playtime_at_review", 0),
+            "helpful_votes": review.get("votes_up", 0),
+            "timestamp": review.get("timestamp_created")
+        }
+        records.append(record)
+    return records
