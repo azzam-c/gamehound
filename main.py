@@ -24,10 +24,20 @@ REL_KEYWORDS = [
 ]
 def run():
     app_id = int(input("Enter Steam app ID: "))
-    reviews = fetch_and_train(app_id)
+    reviews = fetch_reviews(app_id)
     review_records = create_review_records(reviews)
-    print(f"Fetched {len(reviews)} reviews.")
-    print(f"Prepared {len(review_records)} reviews for analysis")
+    reliability_reviews = find_rel_reviews(review_records)
+    print()
+    print("GAMEHOUND RELIABILITY SCAN")
+    print("-" * 80)
+    print(f"Reviews fetched: {len(reviews)}")
+    print(f"Reviews prepared: {len(review_records)}")
+    print(f"Potential reliability reviews: {len(reliability_reviews)}")
+    run_classifier = input(
+        "\nRun experimental sentiment classifier? (y/n): "
+    ).strip().lower()
+    if run_classifier == "y":
+        classifier(reviews)
 
 def print_review_predictions(texts, labels, predictions):
     print()
@@ -41,13 +51,31 @@ def print_review_predictions(texts, labels, predictions):
         print("-" * 80)
     print(f"Accuracy: {accuracy_score(labels, predictions):.2%}")
 
+def print_rel_reviews(reviews):
+    print()
+    print("MATCHED RELIABILITY REVIEWS")
+    print("-" * 80)
+    for review in reviews:
+        text = review["text"]
+        lowercase_text = text.lower()
+        matched_keywords = [
+            keyword
+            for keyword in REL_KEYWORDS
+            if keyword in lowercase_text
+        ]
+        print(text)
+        print()
+        print(f"Matched keywords: {', '.join(matched_keywords)}")
+        print(f"Steam vote: {format_vote(review['voted_up'])}")
+        print("-" * 80)
+
 def format_vote(vote):
     if vote:
         return "Recommended"
     else:
         return "Not Recommended"
 
-def fetch_and_train(app_id):
+def classifier(app_id):
     reviews = fetch_reviews(app_id, max_reviews=200)
     if not reviews:
         return
@@ -176,3 +204,4 @@ def create_review_records(reviews):
         }
         records.append(record)
     return records
+run()
