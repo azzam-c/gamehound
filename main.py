@@ -1,207 +1,200 @@
 import requests
-from sklearn.metrics import accuracy_score
-from ml_analyzer import train_recommendation_model
-from ml_analyzer import get_labeled_review_data
 
-REL_KEYWORDS = [
-    "crash",
-    "crashes",
-    "crashed",
-    "stutter",
-    "stuttering",
-    "fps",
-    "frame rate",
-    "performance",
-    "optimization",
-    "optimized",
-    "lag",
-    "freeze",
-    "freezing",
-    "bug",
-    "bugs",
-    "glitch",
-    "memory leak"
-]
+from ml_analyzer import (
+    CATEGORIES,
+    CATEGORY_DESCRIPTIONS,
+    build_bark_model,
+    classify_review_records,
+)
+
+MAX_REVIEWS = 500
+TOP_EXAMPLES_PER_CATEGORY = 5
+
 def run():
-    app_id = int(input("Enter Steam app ID: "))
-    reviews = fetch_reviews(app_id)
-    review_records = create_review_records(reviews)
-    reliability_reviews = find_rel_reviews(review_records)
-    print()
-    print("GAMEHOUND RELIABILITY SCAN")
-    print("-" * 80)
-    print(f"Reviews fetched: {len(reviews)}")
-    print(f"Reviews prepared: {len(review_records)}")
-    print(f"Potential reliability reviews: {len(reliability_reviews)}")
-    run_classifier = input(
-        "\nRun experimental sentiment classifier? (y/n): "
-    ).strip().lower()
-    if run_classifier == "y":
-        classifier(reviews)
-
-def print_review_predictions(texts, labels, predictions):
-    print()
-    print("MODEL RESULTS")
-    print("-" * 80)
-    for text, actual, predicted in zip(texts, labels, predictions):
-        print(f"Review: {text}")
-        print("")
-        print(f"Actual Steam vote: {format_vote(actual)}")
-        print(f"Model prediction: {format_vote(predicted)}")
-        print("-" * 80)
-    print(f"Accuracy: {accuracy_score(labels, predictions):.2%}")
-
-def print_rel_reviews(reviews):
-    print()
-    print("MATCHED RELIABILITY REVIEWS")
-    print("-" * 80)
-    for review in reviews:
-        text = review["text"]
-        lowercase_text = text.lower()
-        matched_keywords = [
-            keyword
-            for keyword in REL_KEYWORDS
-            if keyword in lowercase_text
-        ]
-        print(text)
-        print()
-        print(f"Matched keywords: {', '.join(matched_keywords)}")
-        print(f"Steam vote: {format_vote(review['voted_up'])}")
-        print("-" * 80)
-
-def format_vote(vote):
-    if vote:
-        return "Recommended"
-    else:
-        return "Not Recommended"
-
-def classifier(app_id):
-    reviews = fetch_reviews(app_id, max_reviews=200)
+    app_id = read_app_id()
+    reviews = fetch_reviews(app_id, max_reviews=MAX_REVIEWS)
     if not reviews:
         return
-    texts, labels = get_labeled_review_data(reviews)
-    if not texts:
-        print("No usable review text.")
-        return
-    results = train_recommendation_model(texts, labels)
-    if results is None:
-        print("Not enough review data to train the model.")
-        return
-    test_texts, test_labels, predictions = results
-    print_review_predictions(test_texts, test_labels, predictions)
+    review_records = create_review_records(reviews)
+    print("\nTraining BARK topic classifier...")
+    model, label_encoder = build_bark_model()
+    classified_reviews = classify_review_records(
+        model,
+        label_encoder,
+        review_records,
+    )
+    print_bark_report(classified_reviews, len(reviews))
 
-def print_reviews(reviews):
-    for review in reviews:
-        playtime_minutes = review["author"]["playtime_at_review"]
-        playtime_hours = playtime_minutes / 60
-        username = review["author"]["personaname"]
-        review_text = review["review"]
-        print()
-        print(f"---> {username}, with {playtime_hours:.1f} hours, says:")
-        print(review_text)
-        print("-" * 80)
 
-def get_review_texts(reviews):
-    review_texts = []
-    for review in reviews:
-        text = review["review"].strip()
-        if len(text) >= 10:
-            review_texts.append(text)
-    return review_texts
+def read_app_id():
+    while True:
+        raw_value = input("Enter Steam app ID: ").strip()
+        try:
+            return int(raw_value)
+        except ValueError:
+            print("Please enter a numeric Steam app ID.")
 
-def find_rel_reviews(review_records):
-    rel_reviews = []
-    for review in review_records:
-        text = review["text"].lower()
-        contains_reliability_keyword = any(
-            keyword in text
-            for keyword in REL_KEYWORDS
-        )
-        if contains_reliability_keyword:
-            rel_reviews.append(review)  ##if the model finds a word that is in the list, it adds that review
-    return rel_reviews
-
-def fetch_reviews(app_id, max_reviews=200):
+def fetch_reviews(app_id, max_reviews=MAX_REVIEWS):
     url = f"https://store.steampowered.com/appreviews/{app_id}"
-
     reviews = []
     cursor = "*"
     seen_cursors = set()
-
     while len(reviews) < max_reviews:
         if cursor in seen_cursors:
             break
-
         seen_cursors.add(cursor)
-
         params = {
             "json": 1,
             "filter": "recent",
             "language": "english",
             "review_type": "all",
-            "purchase_type": "steam",
+            "purchase_type": "all",
             "num_per_page": 100,
-            "cursor": cursor
+            "cursor": cursor,
         }
-
-        response = requests.get(url, params=params)
-        response.raise_for_status()
-
-        data = response.json()
-
-        if not data.get("success"):
+        try:
+            response = requests.get(
+                url,
+                params=params,
+                timeout=20,
+            )
+            response.raise_for_status()
+            data = response.json()
+        except (requests.RequestException, ValueError) as error:
+            print(f"Could not fetch Steam reviews: {error}")
+            return []
+        if data.get("success") != 1:
             print("Steam could not find reviews for that app ID.")
             return []
-
         batch = data.get("reviews", [])
-
         if not batch:
             break
-
         reviews.extend(batch)
-
         cursor = data.get("cursor")
-
         if not cursor:
             break
-
     return reviews[:max_reviews]
 
-def analyze_basic_stats(reviews):
-    positive_count = 0
-    negative_count = 0
-    total_playtime_minutes = 0
-    for review in reviews:
-        if review["voted_up"]:
-            positive_count += 1
-        else:
-            negative_count += 1
-        total_playtime_minutes += review["author"]["playtime_at_review"]
-    total_reviews = len(reviews)
-    recommendation_rate = positive_count / total_reviews * 100
-    average_playtime_hours = total_playtime_minutes / total_reviews / 60
-    return {
-        "total_reviews": total_reviews,
-        "positive_count": positive_count,
-        "negative_count": negative_count,
-        "recommendation_rate": recommendation_rate,
-        "average_playtime_hours": average_playtime_hours
-    }
 def create_review_records(reviews):
     records = []
+
     for review in reviews:
         text = review.get("review", "").strip()
-        if not text:
+
+        if len(text) < 10:
             continue
+
         author = review.get("author", {})
-        record = {
+
+        records.append({
             "id": review.get("recommendationid"),
             "text": text,
-            "voted_up": review.get("voted_up"),
+            "voted_up": bool(review.get("voted_up")),
             "playtime_minutes": author.get("playtime_at_review", 0),
             "helpful_votes": review.get("votes_up", 0),
-            "timestamp": review.get("timestamp_created")
-        }
-        records.append(record)
+            "timestamp": review.get("timestamp_created"),
+        })
+
     return records
-run()
+
+def get_reviews_for_category(classified_reviews, category):
+    matching_reviews = [
+        review
+        for review in classified_reviews
+        if category in review["bark_labels"]
+    ]
+
+    return sorted(
+        matching_reviews,
+        key=lambda review: review["bark_scores"][category],
+        reverse=True,
+    )
+
+def recommendation_rate(reviews):
+    if not reviews:
+        return 0.0
+
+    recommended_count = sum(review["voted_up"] for review in reviews)
+    return recommended_count / len(reviews) * 100
+
+
+def print_bark_report(classified_reviews, fetched_count):
+    relevant_reviews = [
+        review
+        for review in classified_reviews
+        if review["bark_labels"]
+    ]
+
+    print("\nBARK REVIEW SCAN")
+    print("=" * 80)
+    print(f"Reviews fetched:  {fetched_count}")
+    print(f"Reviews prepared: {len(classified_reviews)}")
+    print(f"BARK matches:     {len(relevant_reviews)}")
+
+    for category in CATEGORIES:
+        category_reviews = get_reviews_for_category(
+            classified_reviews,
+            category,
+        )
+
+        print("\n" + category.upper())
+        print("-" * 80)
+        print(CATEGORY_DESCRIPTIONS[category].capitalize() + ".")
+        print(f"Matched reviews: {len(category_reviews)}")
+
+        if not category_reviews:
+            print("No confident matches.")
+            continue
+
+        print(
+            "Recommended within category: "
+            f"{recommendation_rate(category_reviews):.1f}%"
+        )
+
+        print("\nHighest-confidence examples:")
+
+        for review in category_reviews[:TOP_EXAMPLES_PER_CATEGORY]:
+            score = review["bark_scores"][category]
+            vote = "Recommended" if review["voted_up"] else "Not Recommended"
+            evidence = review["bark_evidence"][category]
+            preview = single_line_preview(evidence)
+
+            print(f"\n[{score:.0%} confidence | {vote}]")
+            print(preview)
+
+
+def single_line_preview(text, max_length=360):
+    preview = " ".join(text.split())
+    if len(preview) <= max_length:
+        return preview
+    return preview[: max_length - 3].rstrip() + "..."
+
+def analyze_basic_stats(reviews):
+    if not reviews:
+        return {
+            "total_reviews": 0,
+            "positive_count": 0,
+            "negative_count": 0,
+            "recommendation_rate": 0.0,
+            "average_playtime_hours": 0.0,
+        }
+
+    positive_count = sum(review["voted_up"] for review in reviews)
+    negative_count = len(reviews) - positive_count
+    total_playtime_minutes = sum(
+        review.get("author", {}).get("playtime_at_review", 0)
+        for review in reviews
+    )
+
+    return {
+        "total_reviews": len(reviews),
+        "positive_count": positive_count,
+        "negative_count": negative_count,
+        "recommendation_rate": positive_count / len(reviews) * 100,
+        "average_playtime_hours": (
+            total_playtime_minutes / len(reviews) / 60
+        ),
+    }
+
+if __name__ == "__main__":
+    run()
