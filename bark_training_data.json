@@ -1,0 +1,864 @@
+[
+  {
+    "text": "The game crashes to desktop every twenty minutes.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "Constant stuttering makes combat almost impossible.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "My frame rate drops below thirty in every large area.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "This port is poorly optimized and runs terribly on good hardware.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The game freezes whenever I open the inventory.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "I keep getting a black screen when I launch it.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "There is a severe memory leak after playing for an hour.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The latest patch introduced bugs and random lockups.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "Frame pacing is awful even when the FPS counter looks high.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "It takes several attempts to start without crashing.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The game runs at a stable sixty frames per second on my laptop.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "Performance is excellent and I have not experienced a single crash.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "This is one of the best optimized PC ports I have played.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The developers fixed the stuttering and the game is smooth now.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "No bugs so far and loading times are very short.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "It runs smoothly at high settings without overheating my computer.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "Frequent hitching happens whenever new enemies spawn.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The game softlocked during the final mission and erased my progress.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "Audio cuts out and the application becomes unresponsive.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "Textures fail to load and the game eventually closes itself.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "Shader compilation causes heavy stutter during the first hour.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The controls stop responding after I resume from the pause menu.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "Every update seems to break performance a little more.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The game is playable, but the optimization needs serious work.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "My save file became corrupted after a crash.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The console version is stable but the PC version is full of technical problems.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "I get smooth performance in single player and no frame drops.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The game used to crash, but the newest update made it reliable.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "VRAM usage is excessive for graphics that look this simple.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "Menus lag and the game hangs while saving.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The benchmark says sixty FPS, but actual gameplay constantly hitches.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "It will not boot unless I disable the overlay.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The game has graphical glitches but they do not affect gameplay much.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "Online matches run smoothly with no technical issues.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "The optimization is surprisingly good on older hardware.",
+    "labels": [
+      "reliability"
+    ]
+  },
+  {
+    "text": "There is not enough content here to justify the full price.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "I finished everything in three hours and regret paying forty dollars.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "This game is absolutely worth the asking price.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "Wait for a sale because the current price is too high.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The amount of content is generous for such a cheap game.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "Most of the interesting content is locked behind expensive DLC.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The microtransactions make a full priced game feel greedy.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "I got more than one hundred hours of entertainment for twenty dollars.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The base game feels incomplete unless you buy the season pass.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "It is short, but the quality makes it worth every dollar.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The deluxe edition does not include enough to justify the upgrade.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "This would be a fair purchase at half the price.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "There are plenty of maps, modes, and missions for the money.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The subscription fee is unreasonable for how little new content arrives.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "I bought it on sale and feel like I got a great deal.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "Charging separately for basic characters is ridiculous.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The free updates add real value long after release.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The campaign is too brief for a seventy dollar release.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "It offers excellent replay value and I keep coming back.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The price is low, but the game still feels unfinished.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The cosmetic shop is optional and does not hurt the value.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "You receive a complete package without needing extra purchases.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "Too many paid expansions split content that should be in the base game.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "For ten dollars this is an easy recommendation.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The collector edition bonuses are not worth the additional cost.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "There is enough replayability to justify buying at launch.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "I would not pay full price, but it is worthwhile during a discount.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The game respects your money and does not push purchases.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "Battle passes and premium currency make the pricing confusing.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The content-to-price ratio is excellent.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "A fun experience, but far too expensive for what is included.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The DLC bundle nearly doubles the amount of playable content.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "It feels like a budget title being sold at premium price.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "I have already gotten my money's worth after two weekends.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The free-to-play model is fair and everything important can be earned.",
+    "labels": [
+      "value"
+    ]
+  },
+  {
+    "text": "The multiplayer community is active and I find matches instantly.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The servers are empty and matchmaking takes twenty minutes.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "This game is basically dead outside peak hours.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "There are always full lobbies in my region.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The player base is small but dedicated and friendly.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Ranked mode has no players left.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Server queues are fast even late at night.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Most matches are filled with bots because nobody is online.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The official servers keep shutting down for maintenance.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Crossplay keeps the online population healthy.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "It is difficult to find cooperative partners anymore.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The community runs plenty of custom servers and events.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Matchmaking repeatedly places me against the same few people.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The Discord community is active and organizes games every weekend.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Regional servers are deserted, so I have to play with high ping.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Thousands of players are online and every mode is populated.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The developers announced that the online servers will close soon.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Lobbies fill quickly and new players are still joining.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The community is toxic, but the multiplayer population is large.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Nobody uses the cooperative mode, so progression is difficult.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The server browser shows dozens of active rooms.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Queue times became much longer after the last season ended.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "There are enough players for casual mode but ranked is abandoned.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The online scene is healthier than I expected for an older game.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Peak hours are busy, but mornings are completely empty.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The game needs server merges because the population is spread too thin.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Community events bring many returning players each month.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "I can still find a match in under a minute years after release.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Private servers are active even though official matchmaking is quiet.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The multiplayer population disappeared after the sequel launched.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "New content has revived the player base.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The servers are online, but there are barely enough players for one lobby.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Matchmaking is healthy in North America but weak in other regions.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The community is welcoming and helps beginners learn the game.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "Online tournaments and clan activity keep the game alive.",
+    "labels": [
+      "activity"
+    ]
+  },
+  {
+    "text": "The story has memorable characters and an excellent ending.",
+    "labels": []
+  },
+  {
+    "text": "Combat feels responsive and every weapon has a distinct style.",
+    "labels": []
+  },
+  {
+    "text": "The soundtrack is beautiful and fits every scene.",
+    "labels": []
+  },
+  {
+    "text": "I dislike the main character and the dialogue is annoying.",
+    "labels": []
+  },
+  {
+    "text": "The art direction is colorful and unique.",
+    "labels": []
+  },
+  {
+    "text": "Stealth mechanics are shallow compared with the combat system.",
+    "labels": []
+  },
+  {
+    "text": "The tutorial explains the controls clearly.",
+    "labels": []
+  },
+  {
+    "text": "Exploration is rewarding because every area contains secrets.",
+    "labels": []
+  },
+  {
+    "text": "The puzzles become repetitive near the end.",
+    "labels": []
+  },
+  {
+    "text": "Character customization has many creative options.",
+    "labels": []
+  },
+  {
+    "text": "The boss fights are challenging without feeling unfair.",
+    "labels": []
+  },
+  {
+    "text": "The voice acting is excellent throughout the campaign.",
+    "labels": []
+  },
+  {
+    "text": "Movement feels slow and the camera is awkward.",
+    "labels": []
+  },
+  {
+    "text": "The ending was disappointing, but the journey was enjoyable.",
+    "labels": []
+  },
+  {
+    "text": "There are many difficulty settings and accessibility options.",
+    "labels": []
+  },
+  {
+    "text": "The crafting system adds unnecessary complexity.",
+    "labels": []
+  },
+  {
+    "text": "I love the world building and environmental storytelling.",
+    "labels": []
+  },
+  {
+    "text": "The weapons lack impact and enemies feel too similar.",
+    "labels": []
+  },
+  {
+    "text": "This is a relaxing game with a charming visual style.",
+    "labels": []
+  },
+  {
+    "text": "The map is confusing and does not mark important locations.",
+    "labels": []
+  },
+  {
+    "text": "The campaign has strong pacing and very little filler.",
+    "labels": []
+  },
+  {
+    "text": "The controls are easy to learn but difficult to master.",
+    "labels": []
+  },
+  {
+    "text": "Enemy variety is limited, although the level design is strong.",
+    "labels": []
+  },
+  {
+    "text": "The humor did not work for me.",
+    "labels": []
+  },
+  {
+    "text": "The final boss is the best encounter in the game.",
+    "labels": []
+  },
+  {
+    "text": "The game crashes often and is not worth sixty dollars in this condition.",
+    "labels": [
+      "reliability",
+      "value"
+    ]
+  },
+  {
+    "text": "It runs perfectly, offers a huge campaign, and is worth full price.",
+    "labels": [
+      "reliability",
+      "value"
+    ]
+  },
+  {
+    "text": "The servers are empty and the constant disconnects make online play impossible.",
+    "labels": [
+      "reliability",
+      "activity"
+    ]
+  },
+  {
+    "text": "Matchmaking is active, but every lobby suffers from severe lag and stuttering.",
+    "labels": [
+      "reliability",
+      "activity"
+    ]
+  },
+  {
+    "text": "The community is thriving, but the expensive season pass divides the player base.",
+    "labels": [
+      "value",
+      "activity"
+    ]
+  },
+  {
+    "text": "It is free to play and there are always enough players for a quick match.",
+    "labels": [
+      "value",
+      "activity"
+    ]
+  },
+  {
+    "text": "The game is overpriced, poorly optimized, and nearly impossible to play because the servers are deserted.",
+    "labels": [
+      "reliability",
+      "value",
+      "activity"
+    ]
+  },
+  {
+    "text": "Excellent performance, fair pricing, and busy servers make this an easy recommendation.",
+    "labels": [
+      "reliability",
+      "value",
+      "activity"
+    ]
+  },
+  {
+    "text": "I paid full price, but crashes and long queue times make me regret it.",
+    "labels": [
+      "reliability",
+      "value",
+      "activity"
+    ]
+  },
+  {
+    "text": "The low price is nice, although the online population is almost gone.",
+    "labels": [
+      "value",
+      "activity"
+    ]
+  },
+  {
+    "text": "There are plenty of players, but the PC port freezes during matchmaking.",
+    "labels": [
+      "reliability",
+      "activity"
+    ]
+  },
+  {
+    "text": "The expansion costs too much and introduced major performance problems.",
+    "labels": [
+      "reliability",
+      "value"
+    ]
+  },
+  {
+    "text": "A cheap game with stable performance, but no one is playing online anymore.",
+    "labels": [
+      "reliability",
+      "value",
+      "activity"
+    ]
+  },
+  {
+    "text": "The latest patch fixed the crashes and brought many players back.",
+    "labels": [
+      "reliability",
+      "activity"
+    ]
+  },
+  {
+    "text": "The servers are busy because of the free weekend, but the base game still costs too much.",
+    "labels": [
+      "value",
+      "activity"
+    ]
+  },
+  {
+    "text": "For the price, the game has plenty of content and a healthy multiplayer scene.",
+    "labels": [
+      "value",
+      "activity"
+    ]
+  },
+  {
+    "text": "The microtransactions are aggressive, yet performance is smooth and lobbies fill instantly.",
+    "labels": [
+      "reliability",
+      "value",
+      "activity"
+    ]
+  },
+  {
+    "text": "Poor optimization and a tiny player population make the expensive purchase hard to recommend.",
+    "labels": [
+      "reliability",
+      "value",
+      "activity"
+    ]
+  }
+]
