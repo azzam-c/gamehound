@@ -35,3 +35,11 @@ python test_bark_model.py
 ```
 
 This checks unseen reliability, value, activity, unrelated, and multi-topic examples.
+
+## Plans for future
+
+Current release version: v1.0.0
+As of version 1.0.0, gamehound is still in its very early stages. 
+My plans for future releases include a complete GUI, adding more labels 
+for the multilabel pipeline, and a sort function in the UI to organize reviews 
+based on labels.
