@@ -25,7 +25,6 @@ def run():
     )
     print_bark_report(classified_reviews, len(reviews))
 
-
 def read_app_id():
     while True:
         raw_value = input("Enter Steam app ID: ").strip()
